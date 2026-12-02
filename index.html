@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="Fare — a Discord bot built to keep your server organized, protected, and running smoothly.">
+<title>Fare — Your Discord, elevated.</title>
+<style>
+:root{--bg:#080808;--panel:#111;--panel2:#171717;--text:#f5f5f5;--muted:#999;--line:#292929;--accent:#e9e9e9;--green:#75e6a3;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 75%,rgba(180,180,180,.12),transparent 42%),linear-gradient(180deg,transparent 35%,rgba(255,255,255,.025));z-index:-1}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(8,8,8,.78);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px;font-weight:750;letter-spacing:-.04em}
+.brand img{width:30px;height:30px;border-radius:9px;object-fit:cover}
+.navlinks{display:flex;align-items:center;gap:28px;color:#aaa;font-size:13px}
+.navlinks a:hover{color:white}
+.navright{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:999px;border:1px solid #333;background:#161616;color:#f5f5f5;font-weight:650;font-size:13px;transition:transform .2s,border .2s,background .2s;cursor:pointer}
+.btn:hover{transform:translateY(-2px);border-color:#666;background:#202020}
+.btn.light{background:#f4f4f4;color:#090909;border-color:#f4f4f4}
+.btn.light:hover{background:#ddd}
+.btn.small{padding:9px 14px;font-size:12px}
+.menu{display:none;background:none;border:0;color:white;font-size:24px;cursor:pointer}
+.hero{text-align:center;padding:82px 0 54px;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #303030;border-radius:99px;padding:7px 12px;color:#aaa;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #75e6a366}
+h1{font-size:clamp(44px,7.6vw,88px);line-height:.98;letter-spacing:-.075em;margin:25px auto 20px;font-weight:760;max-width:900px}
+h1 span{color:#8d8d8d}
+.lead{max-width:560px;margin:0 auto;color:#a6a6a6;font-size:16px}
+.heroactions{display:flex;gap:10px;justify-content:center;margin:28px 0 14px;flex-wrap:wrap}
+.micro{font-size:11px;color:#666}
+.showcase{max-width:860px;margin:52px auto 0;position:relative}
+.banner{width:100%;aspect-ratio:2.65/1;object-fit:cover;border:1px solid #303030;border-radius:22px;display:block;opacity:.94}
+.bot-card{position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);width:min(380px,85%);background:rgba(17,17,17,.94);border:1px solid #363636;border-radius:18px;padding:15px;display:flex;align-items:center;gap:13px;text-align:left;box-shadow:0 20px 70px #000a;backdrop-filter:blur(14px)}
+.bot-card img{width:48px;height:48px;border-radius:14px;object-fit:cover}
+.bot-card strong{display:block;font-size:14px}.bot-card small{color:#8d8d8d;font-size:11px}
+.bot-card .online{margin-left:auto;color:var(--green);font-size:10px;white-space:nowrap}
+.section{padding:105px 0}
+.section-head{max-width:620px;margin:0 auto 38px;text-align:center}
+.kicker{color:#777;font-size:11px;text-transform:uppercase;letter-spacing:.16em}
+h2{font-size:clamp(30px,4.5vw,52px);letter-spacing:-.06em;line-height:1.05;margin:13px 0}
+.section-head p{color:#999;margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:linear-gradient(145deg,#151515,#0d0d0d);border:1px solid #292929;border-radius:20px;padding:24px;min-height:205px;position:relative;overflow:hidden}
+.card:after{content:"";position:absolute;width:180px;height:180px;right:-100px;bottom:-100px;background:radial-gradient(circle,#ffffff0b,transparent 70%);pointer-events:none}
+.iconbox{width:38px;height:38px;border-radius:12px;border:1px solid #333;background:#1c1c1c;display:grid;place-items:center;margin-bottom:26px;font-size:17px;color:#ddd}
+.card h3{font-size:17px;margin:0 0 8px;letter-spacing:-.03em}
+.card p{font-size:13px;color:#929292;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.split h2{font-size:clamp(32px,5vw,58px)}
+.split p{color:#999;max-width:480px}
+.preview{border:1px solid #2b2b2b;background:#101010;border-radius:22px;padding:20px;box-shadow:0 30px 90px #0006}
+.previewtop{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #262626;padding-bottom:14px;margin-bottom:15px;color:#777;font-size:11px}
+.status{display:flex;gap:8px;align-items:center;color:#ddd}
+.status .dot{width:7px;height:7px}
+.service{display:flex;align-items:center;justify-content:space-between;padding:13px 12px;border-radius:12px;background:#171717;margin:8px 0;font-size:12px}
+.service span:last-child{color:var(--green);font-size:11px}
+.commands{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.command{background:#111;border:1px solid #292929;border-radius:13px;padding:15px;display:flex;justify-content:space-between;gap:10px;font-size:12px}
+.command code{color:#eee;font-family:ui-monospace,SFMono-Regular,monospace}
+.command span{color:#777;text-align:right}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:30px}
+.stat{padding:22px;border:1px solid #292929;border-radius:16px;background:#111}
+.stat b{font-size:28px;letter-spacing:-.06em;display:block}.stat small{color:#777;font-size:11px}
+.faq{max-width:760px;margin:auto}
+details{border-bottom:1px solid #292929;padding:20px 0}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:15px;font-size:14px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:#777;font-size:20px;font-weight:400}
+details[open] summary:after{content:"−"}
+details p{color:#999;font-size:13px;max-width:650px;margin:13px 0 0}
+.cta{border:1px solid #303030;border-radius:24px;padding:48px 24px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#282828,transparent 70%),#101010}
+.cta h2{max-width:650px;margin:0 auto 16px}
+.cta p{color:#999;margin:0 auto 25px;max-width:500px;font-size:13px}
+footer{padding:35px 0 28px;border-top:1px solid #222;color:#777;font-size:12px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.footlinks{display:flex;gap:20px}.footlinks a:hover{color:white}
+.notice{font-size:11px;color:#777;margin-top:14px}
+@media(max-width:760px){
+ .wrap{width:min(100% - 30px,var(--max))}.nav{height:64px}.navlinks{display:none;position:absolute;top:64px;left:0;right:0;background:#0d0d0d;border-bottom:1px solid #292929;padding:20px;flex-direction:column;gap:18px}.navlinks.open{display:flex}.navright .btn{display:none}.menu{display:block}
+ .hero{padding:65px 0 35px}h1{font-size:clamp(43px,12vw,66px)}.lead{font-size:14px}.showcase{margin-top:42px}.banner{aspect-ratio:1.6/1;border-radius:16px}.bot-card{bottom:-25px;padding:11px}.bot-card img{width:40px;height:40px}
+ .section{padding:78px 0}.grid{grid-template-columns:1fr}.card{min-height:0;padding:21px}.iconbox{margin-bottom:18px}.split{grid-template-columns:1fr;gap:28px}.commands{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:15px}.stat b{font-size:23px}.cta{padding:38px 20px}.foot{flex-direction:column;text-align:center}.footlinks{flex-wrap:wrap;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="#top"><img src="https://cdn.discordapp.com/attachments/1570187902481072169/1577420060782231773/f-logo-v7.png" alt="Fare logo"><span>fare<span style="color:#777">.</span></span></a>
+  <nav class="navlinks" id="navlinks"><a href="#features">Features</a><a href="#commands">Commands</a><a href="#status">Status</a><a href="#faq">FAQ</a></nav>
+  <div class="navright"><a class="btn small" href="https://discord.gg/nV8JWJNwHF" target="_blank" rel="noopener">Support server ↗</a><a class="btn light small" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener">Add to Discord ↗</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></div>
+ </div>
+</header>
+<main id="top">
+<section class="hero wrap">
+ <div class="eyebrow"><span class="dot"></span> Your server's new favorite bot</div>
+ <h1>Your Discord,<br><span>handled.</span></h1>
+ <p class="lead">Meet Fare. A cleaner, smarter way to manage your community — with the tools you need and nothing you don't.</p>
+ <div class="heroactions"><a class="btn light" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener">Invite Fare <span>↗</span></a><a class="btn" href="#features">Explore Fare ↓</a></div>
+ <div class="micro">Made for communities that care about the details.</div>
+ <div class="showcase"><img class="banner" id="banner" src="https://cdn.discordapp.com/attachments/1570187902481072169/1577420060085985552/file_00000000929081fab15f7c138c2deb50.png" alt="Fare white banner"><div class="bot-card"><img src="https://cdn.discordapp.com/attachments/1570187902481072169/1577420060425720009/f-logo-loop.gif" alt="Animated Fare icon"><div><strong>Fare <span style="color:#8a8a8a;font-size:10px">BOT</span></strong><small>Always ready for your server.</small></div><div class="online">● Online</div></div></div>
+</section>
+<section class="section wrap" id="features">
+ <div class="section-head"><div class="kicker">Built for your community</div><h2>Everything you need.<br><span style="color:#777">Nothing in the way.</span></h2><p>Thoughtful tools, a simple experience, and a bot that fits right into your server.</p></div>
+ <div class="grid">
+  <article class="card"><div class="iconbox">⌘</div><h3>Easy to use</h3><p>Simple slash commands that are easy to find, understand, and use.</p></article>
+  <article class="card"><div class="iconbox">◇</div><h3>Community tools</h3><p>Useful features to help your members and keep your server moving.</p></article>
+  <article class="card"><div class="iconbox">↗</div><h3>Made to fit</h3><p>Designed to feel at home in your Discord community, not clutter it.</p></article>
+ </div>
+</section>
+<section class="section wrap" id="status">
+ <div class="split">
+  <div><div class="kicker">Quietly dependable</div><h2>One bot.<br><span style="color:#777">A smoother server.</span></h2><p>Fare is built around a straightforward idea: make the everyday things in your Discord server feel effortless.</p><a class="btn" href="https://discord.gg/nV8JWJNwHF" target="_blank" rel="noopener">Join the support server ↗</a></div>
+  <div class="preview"><div class="previewtop"><span>FARE / SYSTEMS</span><span class="status"><span class="dot"></span> Operational</span></div><div class="service"><span>Bot connection</span><span>● Online</span></div><div class="service"><span>Slash commands</span><span>● Ready</span></div><div class="service"><span>Community</span><span>● Connected</span></div><div class="service"><span>Support</span><span>● Available</span></div><p style="font-size:10px;color:#666;margin:14px 4px 0">Live status display is a visual preview.</p></div>
+ </div>
+</section>
+<section class="section wrap" id="commands">
+ <div class="section-head"><div class="kicker">Quick look</div><h2>Made simple<br><span style="color:#777">from the first command.</span></h2><p>A preview of the command experience. Add your actual bot commands here as they are finalized.</p></div>
+ <div class="commands">
+  <div class="command"><code>/help</code><span>Explore commands</span></div>
+  <div class="command"><code>/ping</code><span>Check response</span></div>
+  <div class="command"><code>/about</code><span>Learn about Fare</span></div>
+  <div class="command"><code>/support</code><span>Get assistance</span></div>
+ </div>
+ <div class="notice">Command names above are sample placeholders — replace them with Fare's real commands.</div>
+</section>
+<section class="section wrap" id="faq">
+ <div class="section-head"><div class="kicker">Questions, answered</div><h2>Good to know.</h2></div>
+ <div class="faq">
+  <details><summary>How do I add Fare to my server?</summary><p>Use the Invite Fare button and select the Discord server where you want to add the bot. You need permission to manage that server.</p></details>
+  <details><summary>Where can I get help?</summary><p>Join the Fare support server using the Support server button. That's the place to ask questions and get updates.</p></details>
+  <details><summary>What permissions does Fare request?</summary><p>The current invite link requests Administrator permission. Review the requested permissions and only authorize the bot if you trust it and understand what access it receives.</p></details>
+  <details><summary>Are these all of Fare's features?</summary><p>This is a polished starter landing page based on the reference site's visual style. Update the feature and command descriptions to match the bot's actual functionality.</p></details>
+ </div>
+</section>
+<section class="wrap section" style="padding-top:20px">
+ <div class="cta"><div class="kicker">Ready when you are</div><h2>Give your server<br>the Fare treatment.</h2><p>Invite Fare and make your community feel a little more put together.</p><div class="heroactions" style="margin-bottom:0"><a class="btn light" href="https://discord.com/oauth2/authorize?client_id=1514506916993306744&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noopener">Add Fare to Discord ↗</a><a class="btn" href="https://discord.gg/nV8JWJNwHF" target="_blank" rel="noopener">Join support</a></div></div>
+</section>
+</main>
+<footer><div class="wrap"><div class="foot"><a class="brand" href="#top"><img src="https://cdn.discordapp.com/attachments/1570187902481072169/1577420060782231773/f-logo-v7.png" alt=""><span>fare<span style="color:#777">.</span></span></a><div>© <span id="year"></span> Fare. Made for Discord communities.</div><div class="footlinks"><a href="https://discord.gg/nV8JWJNwHF" target="_blank" rel="noopener">Support</a><a href="#top">Back to top ↑</a></div></div><div class="notice">Discord is a trademark of Discord Inc. Fare is an independent bot.</div></div></footer>
+<script>
+const menu=document.getElementById('menu'),nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{nav.classList.toggle('open');menu.textContent=nav.classList.contains('open')?'×':'☰'});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+// The banner switch respects the white/black art supplied by the owner.
+const banner=document.getElementById('banner');
+banner.addEventListener('click',()=>{const white='https://cdn.discordapp.com/attachments/1570187902481072169/1577420060085985552/file_00000000929081fab15f7c138c2deb50.png';const black='https://cdn.discordapp.com/attachments/1570187902481072169/1577420061109518467/banner-3.jpg';banner.src=banner.src.includes('file_00000000929081fab15f7c138c2deb50')?black:white;banner.alt=banner.src===black?'Fare black banner':'Fare white banner'});
+</script>
+</body>
+                                                      </html>
